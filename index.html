@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuron: one spike, built from code</title>
+<meta name="claude:search" content="An interactive 3D teaching sheet of one nerve cell firing. Send it inputs, watch them sum in the cell body, see the spike leap node to node along the myelin and release transmitter at the synapse. Dark lab-bench look with a live voltage trace, ion channel gates and axon strip. Also called action potential simulator or neuron explorer.">
+<meta name="description" content="A nerve cell you can fire, slow down, poison and strip of myelin. No models, no textures. Just code.">
+<meta name="theme-color" content="#0B0E13">
+<link rel="stylesheet" href="css/sheet.css">
+</head>
+<body>
+<main class="plate" id="plate">
+  <section class="col col-left">
+    <p class="kicker">Cellular neuroscience <span class="dot">·</span> recording 02</p>
+    <h1 class="title">Neuron</h1>
+    <p class="deck">One spike. Ten jumps.</p>
+    <p class="lede">Inputs land on the dendrites and add up in the cell body. If the start of the axon reaches about −55 mV, it fires: a 100 mV spike that leaps from gap to gap in the myelin and empties packets of transmitter onto the next cell.</p>
+
+    <div class="controls">
+      <div class="row start-row">
+        <button class="switch" id="inputs" aria-pressed="false"><span class="knob"></span><span class="lbl">Inputs off</span></button>
+        <button class="fire" id="fire"><kbd>F</kbd>Fire once</button>
+      </div>
+      <div class="phase" id="phase"><span class="phase-name">At rest</span></div>
+
+      <label class="lever">
+        <span class="cap">Input strength <b id="strengthVal">55%</b></span>
+        <input type="range" id="strength" min="0" max="1" step="0.01" value="0.55" aria-label="Input strength">
+        <span class="ticks"><i>faint</i><i>firm</i><i>strong</i></span>
+      </label>
+      <label class="lever">
+        <span class="cap">Input rate <b id="rateVal">10 Hz</b></span>
+        <input type="range" id="rate" min="2" max="40" step="1" value="10" aria-label="Input rate">
+        <span class="ticks"><i>2</i><i>20</i><i>40 Hz</i></span>
+      </label>
+
+      <div class="row two">
+        <button class="switch small-switch" id="myelin" aria-pressed="true"><span class="knob"></span><span class="lbl">Myelin on</span></button>
+        <div class="toxins" role="group" aria-label="Toxin">
+          <button data-toxin="none" class="on">No toxin</button>
+          <button data-toxin="ttx">TTX</button>
+          <button data-toxin="tea">TEA</button>
+        </div>
+      </div>
+
+      <div class="views" role="tablist" aria-label="Views">
+        <button data-view="cell" class="on"><kbd>1</kbd>Neuron</button>
+        <button data-view="axon"><kbd>2</kbd>Axon</button>
+        <button data-view="channels"><kbd>3</kbd>Ion channels</button>
+        <button data-view="synapse"><kbd>4</kbd>Synapse</button>
+        <button data-view="myelin"><kbd>5</kbd>Myelin lifted</button>
+      </div>
+
+      <div class="row small">
+        <button class="chip" id="slow"><kbd>S</kbd>Slow motion</button>
+        <button class="chip" id="sound"><kbd>M</kbd>Sound</button>
+        <button class="chip" id="reset"><kbd>R</kbd>Reset</button>
+      </div>
+    </div>
+
+    <p class="narration" id="narration">Press Fire, or switch the inputs on.</p>
+
+    <footer class="foot">
+      <p>Figures marked <em>published</em> come from standard neuroscience texts. Everything the simulation produces is <em>modelled</em>: a compartmental model of one cell tuned to those figures, not a recording.</p>
+      <p>No 3D models, no textures, no image files. Shape, motion, traces and sound are all made from code. Time is stretched so a 2 ms spike can be seen.</p>
+    </footer>
+  </section>
+
+  <section class="col col-centre">
+    <div class="stage" id="stage">
+      <canvas id="gl"></canvas>
+      <canvas id="labels"></canvas>
+      <div class="loading" id="loading">Growing the cell…</div>
+      <div class="view-name" id="viewName"><span>Neuron</span><i>dendrites, cell body, axon, terminal</i></div>
+    </div>
+    <canvas class="strip" id="strip"></canvas>
+  </section>
+
+  <section class="col col-right">
+    <canvas id="panel"></canvas>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
